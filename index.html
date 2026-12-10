@@ -218,7 +218,10 @@ a{color:inherit}
 .price small{display:block;font-size:13px;color:var(--soft);font-weight:600}
 .price b{font-size:26px;font-weight:800;white-space:nowrap}
 .price.hot{background:var(--red);color:#fff}.price.hot small{color:#fff}
-.pnote{grid-column:1/-1;font-size:14px;color:var(--soft);margin:4px 0 0}
+.pwrap{display:flex;flex-direction:column;gap:10px}
+.plabel{margin:0;font-size:13px;font-weight:700;color:var(--soft)}
+.plabel~.plabel{margin-top:6px}
+.pnote{font-size:14px;color:var(--soft);margin:4px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
 .step{display:flex;gap:14px;align-items:flex-start}
 .step::before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--red)}
@@ -327,12 +330,13 @@ const F=[
  {k:"pasaporte",t:"Pasaporte",w:"Para personas que se identifican con pasaporte vigente.",u:["Firmar documentos"],n:["Validar procesos en línea","Facturación electrónica","Aduanas"],p:std}
 ];
 const money=v=>"$"+(Number.isInteger(v)?v:v.toFixed(2).replace(".",","));
+const pg=(arr,label)=>arr.length?`${label?`<p class="plabel">${label}</p>`:""}<div class="prices">${arr.map(x=>`<div class="price${x[0]==="1 año"?" hot":""}"><small>${x[0]}</small><b>${money(x[1])}</b></div>`).join("")}</div>`:"";
 const tabs=document.getElementById("tabs"),plan=document.getElementById("plan");
 tabs.innerHTML=F.map((f,i)=>`<button role="tab" id="t-${f.k}" aria-selected="${i===0}" data-i="${i}">${f.t}</button>`).join("");
 const show=i=>{const f=F[i];
  tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
  const hot=f.p.findIndex(x=>x[0]==="1 año");
- plan.innerHTML=`<div><h3>${f.t}</h3><p class="who">${f.w}</p><ul class="uses">${f.u.map(x=>`<li>${x}</li>`).join("")}${f.n.map(x=>`<li class="no">No incluye ${x.toLowerCase()}</li>`).join("")}</ul><a class="btn" href="https://wa.me/593991095595?text=${encodeURIComponent("Hola, quiero la firma electrónica: "+f.t)}">Quiero esta firma</a></div><div class="prices">${f.p.map((x,j)=>`<div class="price${j===hot?" hot":""}"><small>${x[0]}</small><b>${money(x[1])}</b></div>`).join("")}<p class="pnote">Archivo .p12 · cumple el protocolo LOPDP.</p></div>`;};
+ plan.innerHTML=`<div><h3>${f.t}</h3><p class="who">${f.w}</p><ul class="uses">${f.u.map(x=>`<li>${x}</li>`).join("")}${f.n.map(x=>`<li class="no">No incluye ${x.toLowerCase()}</li>`).join("")}</ul><a class="btn" href="https://wa.me/593991095595?text=${encodeURIComponent("Hola, quiero la firma electrónica: "+f.t)}">Quiero esta firma</a></div><div class="pwrap">${pg(f.p.filter(x=>/d[ií]as/.test(x[0])),"Por días")}${pg(f.p.filter(x=>!/d[ií]as/.test(x[0])),f.p.some(x=>/d[ií]as/.test(x[0]))?"Por años":"")}<p class="pnote">Archivo .p12 · cumple el protocolo LOPDP.</p></div>`;};
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
 show(0);
 const P=[

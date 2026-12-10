@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODEX-EC</title>
+<meta name="claude:search" content="Sitio web de una empresa ecuatoriana de soluciones tecnológicas con tres productos independientes: software contable, facturación electrónica y firma electrónica en archivo .p12. Muestra precios por tipo de firma y vigencia, planes de facturación, pasos para contratar, preguntas frecuentes y contacto por WhatsApp. Diseño blanco con rojo y gris, líneas de circuito y un emblema en forma de letra C.">
+<meta name="description" content="CODEX-EC, empresa ecuatoriana de soluciones tecnológicas: software contable desde $20 al mes, facturación electrónica desde $20 al año y firma electrónica avalada por ARCOTEL desde $10.">
+<link rel="icon" href="c.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business, confiable y cercano
+   IDEA el certificado digital: documento firmado con sello rojo, sobre placa de circuito
+   PICTURE un celular con un documento firmado y el emblema C como sello
+   COLOUR blanco, rojo #f70404 dominante en acentos y bandas, gris #5f5f5f, carbón #444
+   TYPE Montserrat 800 títulos + Montserrat 400/500 texto
+   LAYOUT laptop: título y CTA arriba izquierda, celular a la derecha sobre banda gris; teléfono: título, celular, botones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#2b2b2b,#f1f1f1);--soft:light-dark(#5f5f5f,#b9b9b9);--red:#f70404;--redd:light-dark(#d60303,#ff3b3b);--gray:light-dark(#5f5f5f,#8a8a8a);--panel:light-dark(#f4f4f4,#1f1f1f);--line:light-dark(#e2e2e2,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}
+img{max-width:100%}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border:2px solid var(--red);white-space:nowrap}
+.btn:hover{background:var(--redd);border-color:var(--redd)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gray);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ink)}
+.lead{font-size:17px;color:var(--soft);max-width:60ch}
+.wa{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px;padding:0 max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:40px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;color:var(--soft)}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.top .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.top .btn{display:none}.nav a{padding:10px 8px;font-size:14px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Inicio"><img src="c.png" alt="Emblema C" width="41" height="40"></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#contable">Software contable</a>
+      <a href="#facturacion">Facturación</a>
+      <a href="#firma">Firma</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20informaci%C3%B3n">WhatsApp</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(48px,8vw,88px);line-height:1;margin-bottom:14px}
+.hero h1 b{color:var(--red);font-weight:800}
+.hero .sub{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;color:var(--ink);text-wrap:balance}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.circ{position:absolute;pointer-events:none;color:var(--line);width:260px;height:180px}
+.circ.a{top:0;right:0}.circ.b{bottom:0;left:0;transform:rotate(180deg)}
+.board{position:relative;display:grid;gap:14px;padding:clamp(16px,3vw,28px);border-radius:28px;background:var(--panel)}
+.board .ghost{position:absolute;right:-60px;top:50%;width:300px;transform:translateY(-50%);opacity:.08;pointer-events:none}
+.prod{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-decoration:none;box-shadow:0 14px 26px -22px rgba(0,0,0,.5);transition:transform .2s,border-color .2s}
+.prod:hover{transform:translateX(-6px);border-color:var(--red)}
+.prod img{width:54px;height:auto}
+.prod .nm{font-weight:600;font-size:21px;line-height:1.05;color:var(--soft)}
+.prod .pr{text-align:right;white-space:nowrap}
+.prod .pr small{display:block;font-size:13px;color:var(--soft)}
+.prod .pr b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.prod .pr em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--soft)}
+.prod:nth-child(3){margin-inline-start:clamp(0px,3vw,28px)}
+.prod:nth-child(4){margin-inline-start:clamp(0px,6vw,56px)}
+.ind{font-size:13px;color:var(--soft);margin:2px 4px 0;position:relative}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.circ{width:160px}.prod{gap:12px;padding:14px}.prod img{width:42px}.prod .nm{font-size:17px}.prod .pr b{font-size:20px}.prod:nth-child(n){margin-inline-start:0}}
+</style>
+<section class="band hero" id="inicio">
+  <svg class="circ a" viewBox="0 0 260 180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 22h110l40 40v118M60 50h60l30 30v100M100 80h20l10 10v90M150 12h60l38 38"/><circle cx="20" cy="22" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="100" cy="80" r="5"/><circle cx="150" cy="12" r="5"/></svg>
+  <svg class="circ b" viewBox="0 0 260 180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 22h110l40 40v118M60 50h60l30 30v100M100 80h20l10 10v90"/><circle cx="20" cy="22" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="100" cy="80" r="5"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>CODEX<b>-</b>EC</h1>
+      <p class="sub">Soluciones tecnológicas para la transformación digital de empresas, emprendedores y profesionales en Ecuador.</p>
+      <p class="lead">Desarrollamos y entregamos herramientas que simplifican tu trabajo diario: software contable para tu empresa, facturación electrónica conforme al SRI y firma electrónica avalada por ARCOTEL.</p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20sus%20servicios"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+        <a class="btn alt" href="#contable">Ver soluciones</a>
+      </div>
+    </div>
+    <div class="board">
+      <img class="ghost" src="c.png" alt="" aria-hidden="true">
+      <a class="prod" href="#contable"><img src="c.png" alt=""><span class="nm">software<br>contable</span><span class="pr"><small>desde</small><b>$20</b><em>al mes</em></span></a>
+      <a class="prod" href="#facturacion"><img src="c.png" alt=""><span class="nm">facturación<br>electrónica</span><span class="pr"><small>desde</small><b>$20</b><em>al año</em></span></a>
+      <a class="prod" href="#firma"><img src="c.png" alt=""><span class="nm">firma<br>electrónica</span><span class="pr"><small>desde</small><b>$10</b><em>por 7 días</em></span></a>
+      <p class="ind">Cada proceso cumple los protocolos LOPDP.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cont{background:var(--panel)}
+.chead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.chead .lead{margin:12px 0 0}
+.cbuy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-self:end}
+.from{font-size:18px;font-weight:600;margin:0}.from b{font-size:34px;font-weight:800;color:var(--redd)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mod{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.mod svg{width:28px;height:28px;color:var(--redd);margin-bottom:6px}
+.mod b{font-size:17px}
+.mod span{font-size:14px;color:var(--soft)}
+.mod.main{grid-row:span 2;background:var(--red);color:#fff;border-color:var(--red);justify-content:flex-end}
+.mod.main svg,.mod.main span{color:#fff}
+.mod.main b{font-size:22px}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.chead{grid-template-columns:minmax(0,1fr)}.cbuy{justify-self:start}}
+@media(max-width:520px){.mods{grid-template-columns:minmax(0,1fr)}.mod.main{grid-row:auto}}
+</style>
+<section class="band cont" id="contable">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <h2>Software contable</h2>
+        <p class="lead">Todos los procesos de tu negocio en un mismo entorno, con conectividad total y escalamiento programable. Ideal para negocios, empresas y contadores.</p>
+      </div>
+      <div class="cbuy">
+        <p class="from">Planes desde <b>$20</b> al mes</p>
+        <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20del%20software%20contable">Pedir una demostración</a>
+      </div>
+    </div>
+    <div class="mods">
+      <div class="mod main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg><b>Facturación SRI</b><span>Ventas y comprobantes electrónicos integrados a tu contabilidad</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18l-2 10H5z"/><circle cx="8" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><b>Compras</b><span>Registro de proveedores y gastos</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 10v8M10 10v8M14 10v8M19 10v8M2 10l10-6 10 6z"/></svg><b>Bancos y caja</b><span>Control de ingresos, egresos y conciliaciones</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><b>Inventarios</b><span>Productos, existencias, entradas y salidas de bodega</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><b>Activos fijos</b><span>Registro, control y depreciación de los bienes de tu empresa</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.6 4 2.6 4 6"/></svg><b>Nómina</b><span>Roles de pago y beneficios de tu personal</span></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Reportes</b><span>Información contable y financiera para decidir a tiempo</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#firma{background:var(--panel)}
+#firma .price{background:var(--bg)}
+#firma .price.hot{background:var(--red)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin-top:32px}
+.fp{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.fp.pop{border:2px solid #d4a52c;padding-top:28px}
+.fp .p{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+.fp .d{font-weight:700}
+.fp ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.fp li::before{content:"· ";color:var(--redd);font-weight:800}
+.sig{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.sig svg{flex:none;color:var(--redd)}
+.fp ul{margin-bottom:12px}
+.fp{position:relative}
+.badge{position:absolute;top:-14px;left:14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#3d2c00;background:linear-gradient(135deg,#ffe58a,#e0b23a 55%,#c8931c);border:1px solid #b8860b;border-radius:8px;padding:5px 12px 5px 8px;box-shadow:0 6px 14px -8px rgba(120,80,0,.7);white-space:nowrap}
+.badge svg{flex:none}
+.incl{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.incl span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fact" id="facturacion">
+  <div class="wrap">
+    <div class="fhead">
+      <div><h2>Facturación electrónica</h2><p class="lead">Facturas, notas de crédito, retenciones y más, desde el celular o la computadora. Planes anuales desde $20, con IVA incluido.</p></div>
+      <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20un%20plan%20de%20facturaci%C3%B3n%20electr%C3%B3nica">Elegir mi plan</a>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="incl"><span>App móvil</span><span>Dashboard</span><span>Reporte de ventas</span><span>Cuentas por cobrar</span><span>Productos más vendidos</span><span>Soporte 24/7</span><span>Entrega en 24 horas</span><span>Protocolo LOPDP</span></div>
+  </div>
+</section>
+
+<style>
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.plan h3{font-size:24px;margin-bottom:6px}
+.who{color:var(--soft);margin:0 0 16px}
+.uses{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.uses li{display:flex;gap:10px;align-items:baseline}
+.uses li::before{content:"✓";font-weight:800;color:var(--redd)}
+.uses li.no{color:var(--soft)}
+.uses li.no::before{content:"✕";color:var(--soft)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;align-content:start}
+.price{border-radius:14px;background:var(--panel);padding:14px;text-align:center}
+.price small{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.price b{font-size:26px;font-weight:800;white-space:nowrap}
+.price.hot{background:var(--red);color:#fff}.price.hot small{color:#fff}
+.pnote{grid-column:1/-1;font-size:14px;color:var(--soft);margin:4px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--red)}
+.step h3{font-size:18px;margin:6px 0 4px}.step p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="firma">
+  <div class="wrap">
+    <div class="fhead">
+      <div><h2>Firma electrónica</h2><p class="lead">Certificado en archivo .p12, avalado por ARCOTEL, para firmar documentos y realizar trámites públicos y privados. Trabajamos con varias entidades de certificación y la entregamos en minutos. Elige tu perfil y la vigencia.</p></div>
+      <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20mi%20firma%20electr%C3%B3nica">Quiero mi firma</a>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="plan" id="plan"></div>
+    <div class="steps">
+      <div class="step"><div><h3>Escríbenos por WhatsApp</h3><p>Cuéntanos para qué necesitas la firma y te recomendamos el tipo correcto.</p></div></div>
+      <div class="step"><div><h3>Envía tus requisitos</h3><p>Te indicamos qué documentos enviar según tu perfil y realizas el pago.</p></div></div>
+      <div class="step"><div><h3>Recibe tu firma en minutos</h3><p>Te entregamos tu archivo .p12 y te ayudamos a instalarlo y a usarlo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--bg)}
+.faq .wrap{max-width:860px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--redd)}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 20px 18px;color:var(--soft)}
+</style>
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Qué firma necesito para facturar electrónicamente?</summary><p>Si eres persona natural con RUC, la firma de persona natural con RUC. Si eres empresa, la de persona jurídica. La firma con cédula de uso general y la de servidores públicos no sirven para facturar.</p></details>
+    <details><summary>¿En qué formato se entrega la firma?</summary><p>En archivo .p12, el formato que se usa para firmar documentos y emitir comprobantes electrónicos.</p></details>
+    <details><summary>Soy policía, militar o agente de tránsito, ¿cuál me sirve?</summary><p>La firma con cédula para servidores y uniformados: te permite firmar documentos y validar procesos en línea, desde $18 por un año.</p></details>
+    <details><summary>¿Cuánto tiempo tarda la entrega de la firma?</summary><p>Minutos. Una vez que envías tus requisitos y realizas el pago, emitimos tu firma y te la entregamos el mismo día, en cuestión de minutos.</p></details>
+    <details><summary>¿La firma sirve para trámites de aduana?</summary><p>No. Ninguna de nuestras firmas incluye uso para aduanas.</p></details>
+    <details><summary>¿El plan de facturación incluye la firma electrónica?</summary><p>Los planes desde $80 incluyen firma electrónica. En los planes de $20, $40 y $60 la firma se adquiere por separado.</p></details>
+    <details><summary>¿Cómo pago y cómo me atienden?</summary><p>Todo el proceso es por WhatsApp: te asesoramos, te indicamos los requisitos y las formas de pago, y te acompañamos hasta que tu firma o tu sistema estén funcionando.</p></details>
+  </div>
+</section>
+
+<style>
+.cta{background:#1c1c1c;color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#cfcfcf}
+.nums{display:grid;gap:12px}
+.num{display:flex;align-items:center;gap:14px;background:#2a2a2a;border-radius:16px;padding:16px 18px;text-decoration:none;color:#fff}
+.num:hover{background:#333}
+.num .wa{width:28px;height:28px;color:#25d366}
+.num b{display:block;font-size:19px;white-space:nowrap}.num small{color:#bdbdbd}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social a{color:#fff;border:1px solid #444;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:600}
+.social a:hover{border-color:#fff}
+@media(max-width:860px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line)}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.float .wa{width:30px;height:30px}
+</style>
+<section class="band cta" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>Escríbenos y te ayudamos hoy</h2>
+      <p>Atendemos a nivel nacional a través de nuestros canales digitales y ofrecemos atención presencial en nuestra oficina en Guayaquil, con cita previa.</p>
+      <div class="social">
+        <a href="https://www.facebook.com/codex.system.ec">Facebook</a>
+        <a href="https://www.instagram.com/codex.system.ec">Instagram</a>
+        <a href="https://www.tiktok.com/@codex.system.ec">TikTok</a>
+      </div>
+    </div>
+    <div class="nums">
+      <a class="num" href="https://wa.me/593991095595"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><div><b>099 109 5595</b><small>WhatsApp</small></div></a>
+      <a class="num" href="https://wa.me/593968625209"><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><div><b>096 862 5209</b><small>WhatsApp</small></div></a>
+      <a class="num" href="mailto:info@codex-ec.com"><svg class="wa" viewBox="0 0 24 24" fill="none" stroke="#f70404" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>info@codex-ec.com</b><small>Correo electrónico</small></div></a>
+      <a class="num" href="https://www.google.com/maps/search/?api=1&amp;query=Torres+del+Mall+del+Sol+Torre+B+Guayaquil"><svg class="wa" viewBox="0 0 24 24" fill="#f70404" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><b>Torres del Mall del Sol</b><small>Torre B, piso 4 · Guayaquil</small></div></a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 CODEX-EC · Torres del Mall del Sol, Torre B, piso 4 · Guayaquil, Ecuador</span><span>Firma electrónica avalada por ARCOTEL · Protección de datos según LOPDP</span></footer>
+
+<a class="float" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20informaci%C3%B3n" aria-label="Escribir por WhatsApp"><svg class="wa" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wa" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></defs></svg>
+
+<script>
+{
+const std=[["1 año",18],["2 años",28],["3 años",38],["4 años",48],["5 años",56]];
+const F=[
+ {k:"general",t:"Cédula · uso general",w:"Funcionarios públicos, adultos mayores, personas con discapacidad y público en general.",u:["Firmar documentos","Validar procesos en línea"],n:["Facturación electrónica","Aduanas"],p:[["7 días",10],["30 días",12]].concat(std)},
+ {k:"uniformados",t:"Servidores y uniformados",w:"Servidores públicos, policías, Fuerzas Armadas, agentes de tránsito y uniformados.",u:["Firmar documentos","Validar procesos en línea"],n:["Facturación electrónica","Aduanas"],p:std},
+ {k:"ruc",t:"Persona natural con RUC",w:"Para quien tiene RUC activo y necesita facturar electrónicamente.",u:["Firmar documentos","Validar procesos en línea","Facturación electrónica"],n:["Aduanas"],p:std},
+ {k:"juridica",t:"Persona jurídica",w:"Exclusiva para representantes legales, directivos y miembros de empresas.",u:["Firmar documentos","Validar procesos en línea","Facturación electrónica"],n:["Aduanas"],p:[["1 año",23],["2 años",34.5],["3 años",46],["4 años",57.5],["5 años",69]]},
+ {k:"pasaporte",t:"Pasaporte",w:"Para personas que se identifican con pasaporte vigente.",u:["Firmar documentos"],n:["Validar procesos en línea","Facturación electrónica","Aduanas"],p:std}
+];
+const money=v=>"$"+(Number.isInteger(v)?v:v.toFixed(2).replace(".",","));
+const tabs=document.getElementById("tabs"),plan=document.getElementById("plan");
+tabs.innerHTML=F.map((f,i)=>`<button role="tab" id="t-${f.k}" aria-selected="${i===0}" data-i="${i}">${f.t}</button>`).join("");
+const show=i=>{const f=F[i];
+ tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+ const hot=f.p.findIndex(x=>x[0]==="1 año");
+ plan.innerHTML=`<div><h3>${f.t}</h3><p class="who">${f.w}</p><ul class="uses">${f.u.map(x=>`<li>${x}</li>`).join("")}${f.n.map(x=>`<li class="no">No incluye ${x.toLowerCase()}</li>`).join("")}</ul><a class="btn" href="https://wa.me/593991095595?text=${encodeURIComponent("Hola, quiero la firma electrónica: "+f.t)}">Quiero esta firma</a></div><div class="prices">${f.p.map((x,j)=>`<div class="price${j===hot?" hot":""}"><small>${x[0]}</small><b>${money(x[1])}</b></div>`).join("")}<p class="pnote">Archivo .p12 · cumple el protocolo LOPDP.</p></div>`;};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+show(0);
+const P=[
+ [20,25,1,1,0,["Facturas, notas de crédito y proformas"]],
+ [40,100,1,1,0,["Retenciones, guías de remisión y liquidaciones de compra"]],
+ [60,250,1,1,0,["Retenciones, guías y liquidaciones"]],
+ [80,600,1,1,1,["Retenciones, guías y liquidaciones"]],
+ [100,1200,2,1,1,["Todos los comprobantes"]],
+ [140,2400,2,2,1,["Recepción de comprobantes","Reportes de compras y cuentas por pagar"]],
+ [180,3600,3,2,1,["Recepción de comprobantes","Reportes de compras y cuentas por pagar"]],
+ [300,6000,3,2,1,["Recepción de comprobantes","Reportes de compras y cuentas por pagar"]]
+];
+document.getElementById("plans").innerHTML=P.map(p=>`<div class="fp${p[1]===1200?" pop":""}">${p[1]===1200?'<span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="#7a5400" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>El más vendido</span>':""}<span class="p">$${p[0]}</span><span class="d">${p[1].toLocaleString("es-EC")} comprobantes</span><ul><li>${p[2]} usuario${p[2]>1?"s":""} · ${p[3]} punto${p[3]>1?"s":""} de emisión</li>${p[4]?"":"<li>Firma electrónica no incluida</li>"}${p[5].map(x=>`<li>${x}</li>`).join("")}</ul>${p[4]?'<span class="sig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Incluye Firma Electrónica</span>':""}</div>`).join("");
+}
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@
    COLOUR blanco, rojo #f70404 dominante en acentos y bandas, gris #5f5f5f, carbón #444
    TYPE Montserrat 800 títulos + Montserrat 400/500 texto
    LAYOUT laptop: título y CTA arriba izquierda, celular a la derecha sobre banda gris; teléfono: título, celular, botones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#2b2b2b,#f1f1f1);--soft:light-dark(#5f5f5f,#b9b9b9);--red:#f70404;--redd:light-dark(#d60303,#ff3b3b);--gray:light-dark(#5f5f5f,#8a8a8a);--panel:light-dark(#f4f4f4,#1f1f1f);--line:light-dark(#e2e2e2,#333)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#2b2b2b,#f1f1f1);--soft:light-dark(#5f5f5f,#b9b9b9);--red:#f70404;--redd:light-dark(#d60303,#ff3b3b);--gray:light-dark(#5f5f5f,#8a8a8a);--panel:light-dark(#f1f1f2,#1b1b1b);--line:light-dark(#dcdcde,#3a3a3a);--card:light-dark(#ffffff,#2a2a2a);--tint:light-dark(#f1f1f2,#242424);--sh:0 1px 2px rgba(0,0,0,.06),0 10px 24px -16px rgba(0,0,0,.35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -75,7 +75,7 @@ a{color:inherit}
 .circ.a{top:0;right:0}.circ.b{bottom:0;left:0;transform:rotate(180deg)}
 .board{position:relative;display:grid;gap:14px;padding:clamp(16px,3vw,28px);border-radius:28px;background:var(--panel)}
 .board .ghost{position:absolute;right:-60px;top:50%;width:300px;transform:translateY(-50%);opacity:.08;pointer-events:none}
-.prod{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-decoration:none;box-shadow:0 14px 26px -22px rgba(0,0,0,.5);transition:transform .2s,border-color .2s}
+.prod{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);text-decoration:none;box-shadow:0 14px 26px -22px rgba(0,0,0,.5);transition:transform .2s,border-color .2s}
 .prod:hover{transform:translateX(-6px);border-color:var(--red)}
 .prod img{width:54px;height:auto}
 .prod .nm{font-weight:600;font-size:21px;line-height:1.05;color:var(--soft)}
@@ -119,7 +119,7 @@ a{color:inherit}
 .cbuy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-self:end}
 .from{font-size:18px;font-weight:600;margin:0}.from b{font-size:34px;font-weight:800;color:var(--redd)}
 .mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mod{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.mod{background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
 .mod svg{width:28px;height:28px;color:var(--redd);margin-bottom:6px}
 .mod b{font-size:17px}
 .mod span{font-size:14px;color:var(--soft)}
@@ -156,10 +156,10 @@ a{color:inherit}
 
 <style>
 #firma{background:var(--panel)}
-#firma .price{background:var(--bg)}
+#firma .plan{background:var(--card);box-shadow:var(--sh)}
 #firma .price.hot{background:var(--red)}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin-top:32px}
-.fp{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.fp{background:var(--tint);box-shadow:var(--sh);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .fp.pop{border:2px solid #d4a52c;padding-top:28px}
 .fp .p{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
 .fp .d{font-weight:700}
@@ -172,7 +172,7 @@ a{color:inherit}
 .badge{position:absolute;top:-14px;left:14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#3d2c00;background:linear-gradient(135deg,#ffe58a,#e0b23a 55%,#c8931c);border:1px solid #b8860b;border-radius:8px;padding:5px 12px 5px 8px;box-shadow:0 6px 14px -8px rgba(120,80,0,.7);white-space:nowrap}
 .badge svg{flex:none}
 .incl{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
-.incl span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.incl span{border:1px solid var(--line);background:var(--tint);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
 @media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -190,7 +190,7 @@ a{color:inherit}
 <style>
 .fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
 .plan h3{font-size:24px;margin-bottom:6px}
@@ -242,7 +242,7 @@ a{color:inherit}
 <style>
 .faq{background:var(--bg)}
 .faq .wrap{max-width:860px}
-details{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+details{background:var(--tint);border:1px solid var(--line);border-radius:14px;margin-top:10px}
 summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::after{content:"+";font-size:22px;line-height:1;color:var(--redd)}
 details[open] summary::after{content:"−"}

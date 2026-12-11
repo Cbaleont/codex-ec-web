@@ -141,6 +141,16 @@ a{color:inherit}
 .step:hover{transform:translateY(-4px)}
 @media(hover:none){.mod:hover,.fp:hover,.price:hover,.step:hover{transform:none}}
 
+
+.pc{cursor:pointer;outline:none}
+.pc>g{transition:transform .22s ease}
+.pc path.sh,.kn{transition:fill .22s ease}
+.pc text{font:700 12.5px Montserrat,system-ui,sans-serif;fill:#fff;pointer-events:none}
+.pc .ic{color:#fff}
+.pc:hover>g,.pc:focus-visible>g,.pc.on>g{transform:translate(var(--dx),var(--dy))}
+.pc.r:hover path.sh,.pc.r.on path.sh,.pc.r:focus-visible path.sh,.pc.r:hover .kn,.pc.r.on .kn{fill:#b80000}
+.pc.g:hover path.sh,.pc.g.on path.sh,.pc.g:focus-visible path.sh,.pc.g:hover .kn,.pc.g.on .kn{fill:#3d3d3d}
+.hub text{font:800 22px Montserrat,system-ui,sans-serif;fill:var(--ink)}
 .wheelwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
 .wheel svg{width:100%;height:auto;display:block;max-width:640px;margin:auto;overflow:visible}
 .wseg{cursor:pointer;outline:none}
@@ -167,7 +177,7 @@ a{color:inherit}
     <div class="chead">
       <div>
         <h2>Software contable</h2>
-        <p class="lead">Todos los procesos de tu negocio en un mismo entorno, con conectividad total y escalamiento programable. Ideal para negocios, empresas y contadores.</p>
+        <p class="lead">Todos los procesos de tu negocio en un mismo entorno, contrata solo lo que necesitas y escala al ritmo de tu negocio.</p>
       </div>
       <div class="cbuy">
         <p class="from">Planes desde <b>$20</b> al mes</p>
@@ -175,8 +185,8 @@ a{color:inherit}
       </div>
     </div>
     <div class="wheelwrap">
-      <div class="wheel"><svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Módulos del software contable"></svg></div>
-      <div class="winfo" id="winfo" aria-live="polite"><div class="wi-ico" id="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg></div><b id="wi-t">Software contable</b><span id="wi-d">Todos los procesos de tu negocio en la nube: accede desde cualquier lugar y dispositivo, con tu información segura y siempre disponible.</span><p class="wi-hint">Pasa el cursor por cada módulo para ver qué incluye.</p></div>
+      <div class="wheel"><svg id="wheel" viewBox="0 0 640 640" role="img" aria-label="Módulos del software contable"></svg></div>
+      <div class="winfo" id="winfo" aria-live="polite"><div class="wi-ico" id="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg></div><b id="wi-t">Software contable</b><span id="wi-d">Todos los procesos de tu negocio en la nube: accede desde cualquier lugar y dispositivo, con tu información segura y siempre disponible.</span><p class="wi-hint">Pasa el cursor por cada pieza de la C para ver qué incluye.</p></div>
     </div>
     <div class="mods">
       <div class="mod main"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg><div><b>Software contable</b><span>Todos los procesos de tu negocio en la nube, desde cualquier lugar y dispositivo</span></div></div>
@@ -382,24 +392,34 @@ document.getElementById("plans").innerHTML=P.map(p=>`<div class="fp${p[1]===1200
 }
 
 const WM=[{"n": "Facturación electrónica", "d": "Emite tus facturas desde el celular o la computadora, conforme al SRI e integradas a tu contabilidad", "i": "<rect x=\"2\" y=\"2\" width=\"11\" height=\"20\" rx=\"2\"/><path d=\"M6 6h3M6 9.5h3M6 13h2\"/><path d=\"M15 12h6M18 9l3 3-3 3\"/>"},{"n": "Contabilidad", "d": "Plan de cuentas, asientos contables y estados financieros", "i": "<path d=\"M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z\"/><path d=\"M4 17a3 3 0 0 1 3-3h11\"/><path d=\"M8 8h6\"/><path d=\"M20 7v14\"/>"}, {"n": "Compras", "d": "Registro de proveedores y gastos", "i": "<path d=\"M3 6h18l-2 10H5z\"/><circle cx=\"8\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/>"}, {"n": "Inventarios", "d": "Productos, existencias, entradas y salidas de bodega", "i": "<path d=\"M21 8l-9-5-9 5 9 5z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>"}, {"n": "Bancos y caja", "d": "Control de ingresos, egresos y conciliaciones", "i": "<path d=\"M3 21h18M5 10v8M10 10v8M14 10v8M19 10v8M2 10l10-6 10 6z\"/>"}, {"n": "Activos fijos", "d": "Registro, control y depreciación de los bienes de tu empresa", "i": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M8 20h8M12 16v4\"/>"}, {"n": "Nómina", "d": "Roles de pago y beneficios de tu personal", "i": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21c0-4 3-6 7-6s7 2 7 6\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.6 4 2.6 4 6\"/>"}, {"n": "Comandas de pedidos", "d": "Toma y control de pedidos de tus clientes", "i": "<path d=\"M5 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M17 2c-1.7 0-3 2.2-3 5s1.3 4 3 4v11\"/><path d=\"M17 2v20\"/>"}, {"n": "Adjudicaciones de crédito", "d": "Registro y control de los créditos otorgados a clientes", "i": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20\"/><path d=\"M15 15l2 2 4-4\"/>"}, {"n": "ATS", "d": "Anexo Transaccional Simplificado para el SRI", "i": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6\"/><path d=\"M12 18v-7M9 14l3-3 3 3\"/>"}, {"n": "Declaraciones", "d": "Información para tus declaraciones tributarias", "i": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6\"/><path d=\"M9 15l2 2 4-4\"/>"}, {"n": "Reportes", "d": "Información contable y financiera para decidir a tiempo", "i": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>"}];
-{const sv=document.getElementById('wheel');const C=300,R=292,r=132,N=WM.length,st=-Math.PI/2;
-const P=(a,rad)=>[C+rad*Math.cos(a),C+rad*Math.sin(a)];
-let h='';
-WM.forEach((m,k)=>{const a0=st+k*2*Math.PI/N,a1=a0+2*Math.PI/N,am=(a0+a1)/2;
-const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
-const d=`M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z`;
-const [cx0,cy0]=P(am,(R+r)/2),ix=cx0,iy=cy0-20,tx=cx0,ty=cy0+18;
-const words=m.n.split(' ');let lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>12&&cur){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});lines.push(cur);
-const tl=lines.map((l,q)=>`<tspan x="${tx.toFixed(1)}" dy="${q?15:0}">${l}</tspan>`).join('');
-h+=`<g class="wseg" tabindex="0" data-k="${k}" style="--dx:${(Math.cos(am)*8).toFixed(1)}px;--dy:${(Math.sin(am)*8).toFixed(1)}px"><g><path d="${d}"/><svg class="wi" x="${(ix-14).toFixed(1)}" y="${(iy-14).toFixed(1)}" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg><text text-anchor="middle" y="${(ty-(lines.length-1)*7.5).toFixed(1)}">${tl}</text></g></g>`;});
-h+=`<g class="whub"><circle cx="${C}" cy="${C}" r="${r-12}"/><svg class="hub-ico" x="${C-38}" y="${C-80}" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg><text x="${C}" y="${C+24}" text-anchor="middle">Software</text><text x="${C}" y="${C+50}" text-anchor="middle">Contable</text></g>`;
+{const sv=document.getElementById('wheel');const C=320;
+const P=(a,r)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
+const deg=d=>d*Math.PI/180;
+const rings=[{cls:'r',fill:'#f70404',R:300,r:212,from:34,to:326,items:WM.slice(0,7)},{cls:'g',fill:'#5f5f5f',R:206,r:128,from:42,to:318,items:WM.slice(7)}];
+let h='<defs><filter id="ds" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".22"/></filter></defs><g filter="url(#ds)">';
+let idx=0;
+rings.forEach(rg=>{const n=rg.items.length,span=(rg.to-rg.from)/n;
+ const parts=[];rg.items.forEach((m,k)=>{const a0=deg(rg.from+k*span),a1=deg(rg.from+(k+1)*span),am=(a0+a1)/2;
+  const [x0,y0]=P(a0,rg.R),[x1,y1]=P(a1,rg.R),[x2,y2]=P(a1,rg.r),[x3,y3]=P(a0,rg.r);
+  const d=`M${x0} ${y0}A${rg.R} ${rg.R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${rg.r} ${rg.r} 0 0 0 ${x3} ${y3}Z`;
+  /* knob: small circle tab on the leading edge toward next piece */
+  const [cx,cy]=P(am,(rg.R+rg.r)/2);
+  const words=m.n.split(' ');let lines=[],cur='';words.forEach(w=>{if((cur+' '+w).trim().length>13&&cur){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});lines.push(cur);
+  const tl=lines.map((l,q)=>`<tspan x="${cx.toFixed(1)}" dy="${q?14:0}">${l}</tspan>`).join('');
+  let knob='';if(k<n-1){const rk=11,[mx,my]=P(a1,(rg.R+rg.r)/2),ux=Math.cos(a1),uy=Math.sin(a1),tx=-Math.sin(a1),ty=Math.cos(a1),ox=mx-tx*3,oy=my-ty*3;const p1=[ox-ux*rk,oy-uy*rk],p2=[ox+ux*rk,oy+uy*rk];const arc=`M${p1[0].toFixed(1)} ${p1[1].toFixed(1)}A${rk} ${rk} 0 0 0 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;knob=`<path class="kn" d="${arc}Z" fill="${rg.fill}"/><path d="${arc}" fill="none" stroke="var(--bg)" stroke-width="4"/>`}
+  const piece=`<g class="pc ${rg.cls}" tabindex="0" data-k="${idx}" style="--dx:${(Math.cos(am)*9).toFixed(1)}px;--dy:${(Math.sin(am)*9).toFixed(1)}px"><g><path class="sh" d="${d}" fill="${rg.fill}" stroke="var(--bg)" stroke-width="4"/>${knob}<svg class="ic" x="${(cx-12).toFixed(1)}" y="${(cy-30).toFixed(1)}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg><text text-anchor="middle" y="${(cy+12-(lines.length-1)*7).toFixed(1)}">${tl}</text></g></g>`;
+  parts.push(piece);idx++;});h+=parts.reverse().join('');});
+h+='</g>';
+h+=`<g class="hub"><svg x="${C-40}" y="${C-72}" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#f70404" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg><text x="${C}" y="${C+30}" text-anchor="middle">Software</text><text x="${C}" y="${C+56}" text-anchor="middle">Contable</text></g>`;
 sv.innerHTML=h;
-const t=document.getElementById('wi-t'),dd=document.getElementById('wi-d'),ic=document.getElementById('wi-ico');const def=[t.textContent,dd.textContent,ic.innerHTML];
-const show=k=>{sv.querySelectorAll('.wseg').forEach(g=>g.classList.toggle('on',g.dataset.k==k));if(k==null){[t.textContent,dd.textContent,ic.innerHTML]=def;return}const m=WM[k];t.textContent=m.n;dd.textContent=m.d;ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg>`};
-sv.addEventListener('mouseover',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
+/* make knobs follow hover color of their piece */
+const st=document.createElement('style');st.textContent='.pc.r:hover .kn,.pc.r.on .kn{fill:#b80000}.pc.g:hover .kn,.pc.g.on .kn{fill:#3d3d3d}.kn{transition:fill .22s ease}';document.head.appendChild(st);
+const it=document.getElementById('wi-t'),id=document.getElementById('wi-d'),ii=document.getElementById('wi-ico');const def=[it.textContent,id.textContent,ii.innerHTML];
+const show=k=>{sv.querySelectorAll('.pc').forEach(g=>g.classList.toggle('on',g.dataset.k==k));if(k==null){[it.textContent,id.textContent,ii.innerHTML]=def;return}const m=WM[k];it.textContent=m.n;id.textContent=m.d;ii.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg>`};
+sv.addEventListener('mouseover',e=>{const g=e.target.closest('.pc');if(g)show(g.dataset.k)});
 sv.addEventListener('mouseleave',()=>show(null));
-sv.addEventListener('focusin',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
-sv.addEventListener('click',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
+sv.addEventListener('focusin',e=>{const g=e.target.closest('.pc');if(g)show(g.dataset.k)});
+sv.addEventListener('click',e=>{const g=e.target.closest('.pc');if(g)show(g.dataset.k)});
 }
 </script>
 </body>

@@ -132,11 +132,35 @@ a{color:inherit}
 @media(max-width:520px){.mods{grid-template-columns:minmax(0,1fr)}.mod.main{grid-column:auto}}
 
 .mod,.fp,.price,.step,.plan{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.mod:hover,.fp:hover,.price:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px rgba(0,0,0,.45);border-color:var(--red)}
+.mod:hover,.fp:hover,.price:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px rgba(0,0,0,.45);border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.mod:hover b,.fp:hover .p,.price:hover b{color:var(--redd)}
+.price.hot:hover{background:var(--redd)}.price.hot:hover b{color:#fff}
+.mod.main:hover{background:var(--redd)}.mod.main:hover b{color:#fff}
 .mod.main:hover{border-color:#fff}
 .fp.pop:hover{border-color:#d4a52c}
 .step:hover{transform:translateY(-4px)}
 @media(hover:none){.mod:hover,.fp:hover,.price:hover,.step:hover{transform:none}}
+
+.wheelwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wheel svg{width:100%;height:auto;display:block;max-width:640px;margin:auto;overflow:visible}
+.wseg{cursor:pointer;outline:none}
+.wseg>g>path{fill:var(--card);stroke:var(--panel);stroke-width:6;transition:fill .2s ease}
+.wseg .wi{color:var(--redd);transition:color .2s ease}
+.wseg text{fill:var(--ink);font:600 13px Montserrat,system-ui,sans-serif;transition:fill .2s ease}
+.wseg>g{transition:transform .2s ease}
+.wseg:hover>g,.wseg:focus-visible>g,.wseg.on>g{transform:translate(var(--dx),var(--dy))}
+.wseg:hover>g>path,.wseg:focus-visible>g>path,.wseg.on>g>path{fill:var(--red)}
+.wseg:hover .wi,.wseg:focus-visible .wi,.wseg.on .wi,.wseg:hover text,.wseg:focus-visible text,.wseg.on text{fill:#fff;color:#fff}
+.whub circle{fill:var(--red)}
+.whub text{fill:#fff;font:800 20px Montserrat,system-ui,sans-serif}
+.whub .hub-ico{color:#fff}
+.winfo{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:20px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:8px;min-height:260px}
+.wi-ico svg{width:72px;height:72px;color:var(--redd)}
+.winfo b{font-size:24px;font-weight:800}
+.winfo span{color:var(--soft);font-size:17px}
+.wi-hint{margin:auto 0 0;font-size:13px;color:var(--soft)}
+.wheelwrap+.mods{display:none}
+@media(max-width:760px){.wheelwrap{display:none}.wheelwrap+.mods{display:grid}}
 </style>
 <section class="band cont" id="contable">
   <div class="wrap">
@@ -150,8 +174,13 @@ a{color:inherit}
         <a class="btn" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20del%20software%20contable">Pedir una demostración</a>
       </div>
     </div>
+    <div class="wheelwrap">
+      <div class="wheel"><svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Módulos del software contable"></svg></div>
+      <div class="winfo" id="winfo" aria-live="polite"><div class="wi-ico" id="wi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg></div><b id="wi-t">Software contable</b><span id="wi-d">Todos los procesos de tu negocio en la nube: accede desde cualquier lugar y dispositivo, con tu información segura y siempre disponible.</span><p class="wi-hint">Pasa el cursor por cada módulo para ver qué incluye.</p></div>
+    </div>
     <div class="mods">
-      <div class="mod main"><svg class="big" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="14" width="46" height="92" rx="9"/><path d="M30 24h14"/><circle cx="37" cy="95" r="3" fill="currentColor" stroke="none"/><rect x="22" y="36" width="30" height="40" rx="3"/><path d="M28 46h18M28 54h18M28 62h11"/><path d="M68 58h16"/><path d="M78 50l8 8-8 8"/><path d="M92 30h18l6 6v40H92z"/><path d="M110 30v6h6"/><path d="M97 46h12M97 54h12M97 62h8"/></svg><div><b>Facturación SRI</b><span>Emite tus facturas desde el celular o la computadora, integradas a tu contabilidad</span></div></div>
+      <div class="mod main"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg><div><b>Software contable</b><span>Todos los procesos de tu negocio en la nube, desde cualquier lugar y dispositivo</span></div></div>
+      <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="11" height="20" rx="2"/><path d="M6 6h3M6 9.5h3M6 13h2"/><path d="M15 12h6M18 9l3 3-3 3"/></svg><b>Facturación electrónica</b><span>Emite tus facturas desde el celular o la computadora, conforme al SRI</span></div>
       <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/><path d="M8 8h6"/><path d="M20 7v14"/></svg><b>Contabilidad</b><span>Plan de cuentas, asientos contables y estados financieros</span></div>
       <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18l-2 10H5z"/><circle cx="8" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><b>Compras</b><span>Registro de proveedores y gastos</span></div>
       <div class="mod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><b>Inventarios</b><span>Productos, existencias, entradas y salidas de bodega</span></div>
@@ -350,6 +379,27 @@ const P=[
  [300,6000,3,2,1,["Recepción de comprobantes","Reportes de compras y cuentas por pagar"]]
 ];
 document.getElementById("plans").innerHTML=P.map(p=>`<div class="fp${p[1]===1200?" pop":""}">${p[1]===1200?'<span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="#7a5400" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>El más vendido</span>':""}<span class="p">$${p[0]}</span><span class="d">${p[1].toLocaleString("es-EC")} comprobantes</span><ul><li>${p[2]} usuario${p[2]>1?"s":""} · ${p[3]} punto${p[3]>1?"s":""} de emisión</li>${p[4]?"":"<li>Firma electrónica no incluida</li>"}${p[5].map(x=>`<li>${x}</li>`).join("")}</ul>${p[4]?'<span class="sig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Incluye Firma Electrónica</span>':""}</div>`).join("");
+}
+
+const WM=[{"n": "Facturación electrónica", "d": "Emite tus facturas desde el celular o la computadora, conforme al SRI e integradas a tu contabilidad", "i": "<rect x=\"2\" y=\"2\" width=\"11\" height=\"20\" rx=\"2\"/><path d=\"M6 6h3M6 9.5h3M6 13h2\"/><path d=\"M15 12h6M18 9l3 3-3 3\"/>"},{"n": "Contabilidad", "d": "Plan de cuentas, asientos contables y estados financieros", "i": "<path d=\"M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z\"/><path d=\"M4 17a3 3 0 0 1 3-3h11\"/><path d=\"M8 8h6\"/><path d=\"M20 7v14\"/>"}, {"n": "Compras", "d": "Registro de proveedores y gastos", "i": "<path d=\"M3 6h18l-2 10H5z\"/><circle cx=\"8\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/>"}, {"n": "Inventarios", "d": "Productos, existencias, entradas y salidas de bodega", "i": "<path d=\"M21 8l-9-5-9 5 9 5z\"/><path d=\"M3 8v8l9 5 9-5V8M12 13v8\"/>"}, {"n": "Bancos y caja", "d": "Control de ingresos, egresos y conciliaciones", "i": "<path d=\"M3 21h18M5 10v8M10 10v8M14 10v8M19 10v8M2 10l10-6 10 6z\"/>"}, {"n": "Activos fijos", "d": "Registro, control y depreciación de los bienes de tu empresa", "i": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1\"/><path d=\"M8 20h8M12 16v4\"/>"}, {"n": "Nómina", "d": "Roles de pago y beneficios de tu personal", "i": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21c0-4 3-6 7-6s7 2 7 6\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2.5.6 4 2.6 4 6\"/>"}, {"n": "Comandas de pedidos", "d": "Toma y control de pedidos de tus clientes", "i": "<path d=\"M5 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M17 2c-1.7 0-3 2.2-3 5s1.3 4 3 4v11\"/><path d=\"M17 2v20\"/>"}, {"n": "Adjudicaciones de crédito", "d": "Registro y control de los créditos otorgados a clientes", "i": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20\"/><path d=\"M15 15l2 2 4-4\"/>"}, {"n": "ATS", "d": "Anexo Transaccional Simplificado para el SRI", "i": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6\"/><path d=\"M12 18v-7M9 14l3-3 3 3\"/>"}, {"n": "Declaraciones", "d": "Información para tus declaraciones tributarias", "i": "<path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6\"/><path d=\"M9 15l2 2 4-4\"/>"}, {"n": "Reportes", "d": "Información contable y financiera para decidir a tiempo", "i": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>"}];
+{const sv=document.getElementById('wheel');const C=300,R=292,r=132,N=WM.length,st=-Math.PI/2;
+const P=(a,rad)=>[C+rad*Math.cos(a),C+rad*Math.sin(a)];
+let h='';
+WM.forEach((m,k)=>{const a0=st+k*2*Math.PI/N,a1=a0+2*Math.PI/N,am=(a0+a1)/2;
+const [x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r);
+const d=`M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z`;
+const [cx0,cy0]=P(am,(R+r)/2),ix=cx0,iy=cy0-20,tx=cx0,ty=cy0+18;
+const words=m.n.split(' ');let lines=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>12&&cur){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});lines.push(cur);
+const tl=lines.map((l,q)=>`<tspan x="${tx.toFixed(1)}" dy="${q?15:0}">${l}</tspan>`).join('');
+h+=`<g class="wseg" tabindex="0" data-k="${k}" style="--dx:${(Math.cos(am)*8).toFixed(1)}px;--dy:${(Math.sin(am)*8).toFixed(1)}px"><g><path d="${d}"/><svg class="wi" x="${(ix-14).toFixed(1)}" y="${(iy-14).toFixed(1)}" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg><text text-anchor="middle" y="${(ty-(lines.length-1)*7.5).toFixed(1)}">${tl}</text></g></g>`;});
+h+=`<g class="whub"><circle cx="${C}" cy="${C}" r="${r-12}"/><svg class="hub-ico" x="${C-38}" y="${C-80}" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.1 5 5 0 0 0 7 19z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg><text x="${C}" y="${C+24}" text-anchor="middle">Software</text><text x="${C}" y="${C+50}" text-anchor="middle">Contable</text></g>`;
+sv.innerHTML=h;
+const t=document.getElementById('wi-t'),dd=document.getElementById('wi-d'),ic=document.getElementById('wi-ico');const def=[t.textContent,dd.textContent,ic.innerHTML];
+const show=k=>{sv.querySelectorAll('.wseg').forEach(g=>g.classList.toggle('on',g.dataset.k==k));if(k==null){[t.textContent,dd.textContent,ic.innerHTML]=def;return}const m=WM[k];t.textContent=m.n;dd.textContent=m.d;ic.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg>`};
+sv.addEventListener('mouseover',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
+sv.addEventListener('mouseleave',()=>show(null));
+sv.addEventListener('focusin',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
+sv.addEventListener('click',e=>{const g=e.target.closest('.wseg');if(g)show(g.dataset.k)});
 }
 </script>
 </body>

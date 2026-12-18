@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CODEX-EC</title>
+<title>Corex | Software contable, facturación y firma electrónica</title>
 <meta name="claude:search" content="Sitio web de una empresa ecuatoriana de soluciones tecnológicas con tres productos independientes: software contable, facturación electrónica y firma electrónica en archivo .p12. Muestra precios por tipo de firma y vigencia, planes de facturación, pasos para contratar, preguntas frecuentes y contacto por WhatsApp. Diseño blanco con rojo y gris, líneas de circuito y un emblema en forma de letra C.">
-<meta name="description" content="CODEX-EC, empresa ecuatoriana de soluciones tecnológicas: software contable desde $20 al mes, facturación electrónica desde $20 al año y firma electrónica avalada por ARCOTEL desde $10.">
-<link rel="icon" href="c.png">
+<meta name="description" content="Corex, empresa ecuatoriana de soluciones tecnológicas: software contable desde $20 al mes, facturación electrónica desde $20 al año y firma electrónica avalada por ARCOTEL desde $10.">
+<link rel="icon" href="corex-c.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,17 +42,18 @@ a{color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:68px;padding:0 max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand img{height:40px;width:auto}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;color:var(--soft)}
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand img{height:36px;width:auto}
+.hero h1 .hlogo{display:block;width:clamp(240px,34vw,420px);height:auto}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav a{flex-shrink:0;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;color:var(--soft)}
 .nav a:hover{color:var(--ink);background:var(--panel)}
 .top .btn{min-height:42px;padding:0 16px;font-size:15px}
-@media(max-width:760px){.top .btn{display:none}.nav a{padding:10px 8px;font-size:14px}}
+@media(max-width:760px){.top .btn{display:none}.nav a{padding:10px 8px;font-size:14px}.brand img{height:28px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Inicio"><img src="c.png" alt="Emblema C" width="41" height="40"></a>
+    <a class="brand" href="#inicio" aria-label="Corex, inicio"><img src="corex-logo.png" alt="Corex" width="128" height="36"></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#contable">Software contable</a>
       <a href="#facturacion">Facturación</a>
@@ -94,7 +95,7 @@ a{color:inherit}
   <svg class="circ b" viewBox="0 0 260 180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 22h110l40 40v118M60 50h60l30 30v100M100 80h20l10 10v90"/><circle cx="20" cy="22" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="100" cy="80" r="5"/></svg>
   <div class="wrap">
     <div>
-      <h1>CODEX<b>-</b>EC</h1>
+      <h1><img class="hlogo" src="corex-logo.png" alt="Corex" width="420" height="118"></h1>
       <p class="sub">Soluciones tecnológicas para la transformación digital de empresas, emprendedores y profesionales en Ecuador.</p>
       <p class="lead">Desarrollamos y entregamos herramientas que simplifican tu trabajo diario: software contable para tu empresa, facturación electrónica conforme al SRI y firma electrónica avalada por ARCOTEL.</p>
       <div class="ctas">
@@ -103,10 +104,10 @@ a{color:inherit}
       </div>
     </div>
     <div class="board">
-      <img class="ghost" src="c.png" alt="" aria-hidden="true">
-      <a class="prod" href="#contable"><img src="c.png" alt=""><span class="nm">software<br>contable</span><span class="pr"><small>desde</small><b>$20</b><em>al mes</em></span></a>
-      <a class="prod" href="#facturacion"><img src="c.png" alt=""><span class="nm">facturación<br>electrónica</span><span class="pr"><small>desde</small><b>$20</b><em>al año</em></span></a>
-      <a class="prod" href="#firma"><img src="c.png" alt=""><span class="nm">firma<br>electrónica</span><span class="pr"><small>desde</small><b>$10</b><em>por 7 días</em></span></a>
+      <img class="ghost" src="corex-c.png" alt="" aria-hidden="true">
+      <a class="prod" href="#contable"><img src="corex-c.png" alt=""><span class="nm">software<br>contable</span><span class="pr"><small>desde</small><b>$20</b><em>al mes</em></span></a>
+      <a class="prod" href="#facturacion"><img src="corex-c.png" alt=""><span class="nm">facturación<br>electrónica</span><span class="pr"><small>desde</small><b>$20</b><em>al año</em></span></a>
+      <a class="prod" href="#firma"><img src="corex-c.png" alt=""><span class="nm">firma<br>electrónica</span><span class="pr"><small>desde</small><b>$10</b><em>por 7 días</em></span></a>
       <p class="ind">Cada proceso cumple los protocolos LOPDP.</p>
     </div>
   </div>
@@ -288,7 +289,7 @@ a{color:inherit}
     </div>
     <div class="signer">
       <div class="sg-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8"/><path d="M17 34c3-5 5-5 6-2s3 3 5-1 4-3 5 0"/><path d="M17 40h18"/></svg></div>
-      <div class="sg-txt"><h3>Firmador propio CODEX-EC</h3><p>Firma tus documentos electrónicamente desde nuestro firmador en línea, con tu archivo .p12, sin instalar programas.</p></div>
+      <div class="sg-txt"><h3>Firmador propio Corex</h3><p>Firma tus documentos electrónicamente desde nuestro firmador en línea, con tu archivo .p12, sin instalar programas.</p></div>
       <a class="btn" href="https://firmador.codex-ec.com" target="_blank" rel="noopener">Ir al firmador</a>
     </div>
   </div>
@@ -353,7 +354,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--soft);display:flex;
     </div>
   </div>
 </section>
-<footer><span>© 2026 CODEX-EC · Torres del Mall del Sol, Torre B, piso 4 · Guayaquil, Ecuador</span><span>Firma electrónica avalada por ARCOTEL · Protección de datos según LOPDP</span></footer>
+<footer><span>© 2026 Corex · Torres del Mall del Sol, Torre B, piso 4 · Guayaquil, Ecuador</span><span>Firma electrónica avalada por ARCOTEL · Protección de datos según LOPDP</span></footer>
 
 <a class="float" href="https://wa.me/593991095595?text=Hola%2C%20quiero%20informaci%C3%B3n" aria-label="Escribir por WhatsApp"><svg class="wa" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wa" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></defs></svg>
